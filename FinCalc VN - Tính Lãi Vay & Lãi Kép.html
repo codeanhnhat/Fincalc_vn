@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ==================== THẺ META CHUẨN SEO ==================== -->
+    <title>FinCalc VN - Công Cụ Tính Lãi Vay Ngân Hàng & Lãi Kép Online Chuẩn Nhất</title>
+    <meta name="description" content="Công cụ tính lãi vay ngân hàng (dư nợ giảm dần, trả góp đều), xuất lịch trả nợ Excel và tính lãi kép tiết kiệm miễn phí, chính xác nhất tại Việt Nam.">
+    <meta name="keywords" content="tính lãi vay ngân hàng, tính lãi kép, bảng tính dư nợ giảm dần, tính tiền trả góp mua nhà, mua xe, công cụ tài chính cá nhân, FinCalc VN">
+    <meta name="author" content="FinCalc VN">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook / Zalo -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FinCalc VN - Công Cụ Tính Lãi Vay & Lãi Kép Online">
+    <meta property="og:description" content="Tính nhanh tiền trả góp hàng tháng, lịch trả nợ chi tiết và biểu đồ tăng trưởng lãi kép chỉ trong 3 giây.">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:site_name" content="FinCalc VN">
+
+    <!-- Font Inter từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e', // Tông màu chính Fintech tin cậy
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ========================================================================= -->
+    <!-- DÁN MÃ GOOGLE ADSENSE TẠI ĐÂY (Thẻ script xác minh toàn trang)           -->
+    <!-- Ví dụ:                                                                    -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+    <!-- ========================================================================= -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Thanh cuộn tinh tế cho bảng lịch trả nợ */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Hiệu ứng chuyển đổi mượt cho biểu đồ Donut */
+        .donut-segment {
+            transition: stroke-dasharray 0.5s ease-out, stroke-dashoffset 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- ==================== HEADER / THANH ĐIỀU HƯỚNG ==================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900">FinCalc <span class="text-brand-700">VN</span></span>
+                    <p class="text-[11px] text-slate-500 font-medium leading-none hidden sm:block">Tính Lãi Vay & Lãi Kép Chuẩn Ngân Hàng</p>
+                </div>
+            </a>
+            <nav class="flex items-center gap-2 sm:gap-4 text-sm font-medium">
+                <a href="#calculator-section" class="text-slate-600 hover:text-brand-700 px-2 py-1.5 rounded-lg transition-colors">Công cụ</a>
+                <a href="#faq-section" class="text-slate-600 hover:text-brand-700 px-2 py-1.5 rounded-lg transition-colors">Hướng dẫn & FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== KHUNG QUẢNG CÁO 1: BANNER NGANG ĐẦU TRANG (728x90 / Responsive) ==================== -->
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5">
+        <div class="w-full min-h-[90px] bg-slate-100/80 border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-2 text-center">
+            <!-- DÁN MÃ GOOGLE ADSENSE TẠI ĐÂY (Khung 1: Banner Ngang Đầu Trang 728x90 / Responsive) -->
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Quảng cáo (AdSense Leaderboard 728x90)</span>
+            <span class="text-xs text-slate-400 mt-0.5">Vị trí hiển thị quảng cáo tự động co giãn theo màn hình</span>
+        </div>
+    </div>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main id="calculator-section" class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        
+        <!-- Tiêu đề giới thiệu ngắn -->
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Công Cụ Tính Lãi Vay & Lãi Kép Miễn Phí
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+                Lập kế hoạch tài chính thông minh: Tính chính xác tiền trả góp mua nhà, mua xe hoặc dự phóng tài sản tích lũy theo lãi suất kép.
+            </p>
+        </div>
+
+        <!-- Bố cục 2 cột: Cột trái (Công cụ chính 8 phần) - Cột phải (Quảng cáo & Affiliate 4 phần) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            
+            <!-- ==================== CỘT TRÁI: ỨNG DỤNG TÍNH TOÁN ==================== -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- Thanh chuyển đổi 2 Tab -->
+                <div class="bg-slate-200/70 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5">
+                    <button id="tab-btn-loan" onclick="switchTab('loan')" class="py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 bg-white text-brand-700 shadow-sm">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
+                        </svg>
+                        <span>Tính Lãi Vay</span>
+                    </button>
+                    <button id="tab-btn-compound" onclick="switchTab('compound')" class="py-3 px-4 rounded-xl text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+                        </svg>
+                        <span>Tính Lãi Kép</span>
+                    </button>
+                </div>
+
+                <!-- ==================== TAB 1: TÍNH LÃI VAY NGÂN HÀNG ==================== -->
+                <div id="tab-panel-loan" class="space-y-6">
+                    <!-- Form nhập liệu Lãi Vay -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+                        <!-- Số tiền vay -->
+                        <div>
+                            <label for="loan-amount" class="block text-sm font-semibold text-slate-700 mb-1.5">Số tiền vay (VNĐ)</label>
+                            <div class="relative">
+                                <input type="text" id="loan-amount" inputmode="numeric" value="500.000.000"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 pr-14 text-lg font-bold text-slate-900 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20 outline-none transition-all"
+                                    placeholder="Nhập số tiền vay...">
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">VNĐ</span>
+                            </div>
+                            <!-- Đọc số tiền bằng chữ tiếng Việt -->
+                            <p id="loan-amount-words" class="text-xs font-medium text-brand-700 mt-1.5 italic">Năm trăm triệu đồng</p>
+                            
+                            <!-- Nút chọn nhanh -->
+                            <div class="flex flex-wrap gap-2 mt-2.5">
+                                <button type="button" onclick="setLoanAmount(100000000)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">100 triệu</button>
+                                <button type="button" onclick="setLoanAmount(300000000)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">300 triệu</button>
+                                <button type="button" onclick="setLoanAmount(500000000)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">500 triệu</button>
+                                <button type="button" onclick="setLoanAmount(1000000000)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">1 tỷ</button>
+                                <button type="button" onclick="setLoanAmount(2000000000)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">2 tỷ</button>
+                            </div>
+                        </div>
+
+                        <!-- Thời hạn vay & Lãi suất -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="loan-term" class="block text-sm font-semibold text-slate-700 mb-1.5">Thời hạn vay</label>
+                                <div class="flex rounded-xl border border-slate-300 overflow-hidden focus-within:border-brand-700 focus-within:ring-2 focus-within:ring-brand-700/20">
+                                    <input type="number" id="loan-term" min="1" max="480" value="60"
+                                        class="w-full px-4 py-2.5 text-base font-bold text-slate-900 outline-none">
+                                    <select id="loan-term-unit" class="bg-slate-50 border-l border-slate-300 px-3 py-2.5 text-sm font-semibold text-slate-700 outline-none cursor-pointer">
+                                        <option value="months" selected>Tháng</option>
+                                        <option value="years">Năm</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="loan-rate" class="block text-sm font-semibold text-slate-700 mb-1.5">Lãi suất (%/năm)</label>
+                                <div class="relative">
+                                    <input type="number" id="loan-rate" step="0.1" min="0" max="100" value="8.5"
+                                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 pr-12 text-base font-bold text-slate-900 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20 outline-none">
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-400">%/năm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hình thức trả nợ -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Hình thức trả nợ</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="relative flex items-center p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50/50 transition-all">
+                                    <input type="radio" name="loan-method" value="reducing" checked class="w-4 h-4 text-brand-700 focus:ring-brand-700 accent-teal-700">
+                                    <div class="ml-3">
+                                        <span class="block text-sm font-bold text-slate-900">Dư nợ giảm dần</span>
+                                        <span class="block text-xs text-slate-500">Gốc cố định, lãi giảm dần mỗi tháng</span>
+                                    </div>
+                                </label>
+                                <label class="relative flex items-center p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50/50 transition-all">
+                                    <input type="radio" name="loan-method" value="annuity" class="w-4 h-4 text-brand-700 focus:ring-brand-700 accent-teal-700">
+                                    <div class="ml-3">
+                                        <span class="block text-sm font-bold text-slate-900">Trả góp đều hàng tháng</span>
+                                        <span class="block text-xs text-slate-500">Tổng gốc + lãi bằng nhau mỗi tháng</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kết quả & Biểu đồ tròn Lãi Vay -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-5 bg-brand-700 rounded-full"></span>
+                            Kết quả dự tính khoản vay
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            <!-- Các con số tổng quan -->
+                            <div class="md:col-span-7 space-y-3">
+                                <div class="p-4 rounded-xl bg-brand-50 border border-brand-100">
+                                    <p id="loan-monthly-label" class="text-xs font-semibold text-brand-800 uppercase tracking-wide">Tiền trả tháng đầu tiên</p>
+                                    <p id="loan-monthly-value" class="text-2xl sm:text-3xl font-extrabold text-brand-700 mt-1">11.875.000 ₫</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                        <p class="text-xs font-medium text-slate-500">Tổng tiền lãi phải trả</p>
+                                        <p id="loan-total-interest" class="text-base sm:text-lg font-bold text-amber-600 mt-1">108.020.833 ₫</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                        <p class="text-xs font-medium text-slate-500">Tổng gốc + lãi</p>
+                                        <p id="loan-total-payment" class="text-base sm:text-lg font-bold text-slate-900 mt-1">608.020.833 ₫</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Biểu đồ Donut SVG -->
+                            <div class="md:col-span-5 flex flex-col items-center justify-center">
+                                <div class="relative w-40 h-40">
+                                    <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
+                                        <!-- Vòng nền -->
+                                        <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#e2e8f0" stroke-width="3.8"></circle>
+                                        <!-- Phần Tiền Gốc -->
+                                        <circle id="donut-principal" class="donut-segment" cx="18" cy="18" r="15.9155" fill="none" stroke="#0f766e" stroke-width="3.8" stroke-dasharray="82 18" stroke-dashoffset="0"></circle>
+                                        <!-- Phần Tiền Lãi -->
+                                        <circle id="donut-interest" class="donut-segment" cx="18" cy="18" r="15.9155" fill="none" stroke="#f59e0b" stroke-width="3.8" stroke-dasharray="18 82" stroke-dashoffset="-82"></circle>
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                        <span class="text-[11px] font-medium text-slate-500">Tỷ lệ lãi</span>
+                                        <span id="donut-interest-pct" class="text-lg font-extrabold text-amber-600">17.8%</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 mt-3 text-xs font-medium text-slate-600">
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-700"></span>Gốc (<span id="legend-principal-pct">82.2%</span>)</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Lãi (<span id="legend-interest-pct">17.8%</span>)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng Lịch Trả Nợ Chi Tiết -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="text-base font-bold text-slate-900">Lịch trả nợ chi tiết từng tháng</h3>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="exportLoanCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                    </svg>
+                                    Tải file Excel (CSV)
+                                </button>
+                                <button type="button" id="toggle-schedule-btn" onclick="toggleLoanSchedule()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
+                                    Thu gọn
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="loan-schedule-wrapper" class="overflow-x-auto max-h-[420px] custom-scrollbar">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead class="bg-slate-50 sticky top-0 z-10 text-slate-600 font-semibold border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-3 px-3 sm:px-4 text-center">Kỳ</th>
+                                        <th class="py-3 px-3 sm:px-4 text-right">Dư nợ đầu kỳ</th>
+                                        <th class="py-3 px-3 sm:px-4 text-right">Tiền gốc</th>
+                                        <th class="py-3 px-3 sm:px-4 text-right">Tiền lãi</th>
+                                        <th class="py-3 px-3 sm:px-4 text-right">Tổng phải trả</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="loan-schedule-body" class="divide-y divide-slate-100 text-slate-700">
+                                    <!-- Dữ liệu được render bằng JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 2: TÍNH LÃI KÉP & TÍCH LŨY ==================== -->
+                <div id="tab-panel-compound" class="hidden space-y-6">
+                    <!-- Form nhập liệu Lãi Kép -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Số tiền ban đầu -->
+                            <div>
+                                <label for="ci-initial" class="block text-sm font-semibold text-slate-700 mb-1.5">Số tiền ban đầu (VNĐ)</label>
+                                <div class="relative">
+                                    <input type="text" id="ci-initial" inputmode="numeric" value="100.000.000"
+                                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 pr-12 text-base font-bold text-slate-900 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20 outline-none">
+                                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">VNĐ</span>
+                                </div>
+                                <p id="ci-initial-words" class="text-xs font-medium text-brand-700 mt-1 italic">Một trăm triệu đồng</p>
+                            </div>
+
+                            <!-- Đóng góp hàng tháng -->
+                            <div>
+                                <label for="ci-monthly" class="block text-sm font-semibold text-slate-700 mb-1.5">Đóng góp thêm mỗi tháng</label>
+                                <div class="relative">
+                                    <input type="text" id="ci-monthly" inputmode="numeric" value="5.000.000"
+                                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 pr-12 text-base font-bold text-slate-900 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20 outline-none">
+                                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">VNĐ</span>
+                                </div>
+                                <p id="ci-monthly-words" class="text-xs font-medium text-brand-700 mt-1 italic">Năm triệu đồng</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Thời gian (Năm) -->
+                            <div>
+                                <label for="ci-years" class="block text-sm font-semibold text-slate-700 mb-1.5">Thời gian đầu tư (Năm)</label>
+                                <input type="number" id="ci-years" min="1" max="50" value="10"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-base font-bold text-slate-900 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20 outline-none">
+                            </div>
+
+                            <!-- Lãi suất kỳ vọng -->
+                            <div>
+                                <label for="ci-rate" class="block text-sm font-semibold text-slate-700 mb-1.5">Lãi suất (%/năm)</label>
+                                <div class="relative">
+                                    <input type="number" id="ci-rate" step="0.1" min="0" max="100" value="10"
+                                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 pr-10 text-base font-bold text-slate-900 focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20 outline-none">
+                                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">%</span>
+                                </div>
+                            </div>
+
+                            <!-- Kỳ ghép lãi -->
+                            <div>
+                                <label for="ci-freq" class="block text-sm font-semibold text-slate-700 mb-1.5">Kỳ ghép lãi</label>
+                                <select id="ci-freq" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold text-slate-800 bg-white focus:border-brand-700 focus:ring-2 focus:ring-brand-700/20 outline-none cursor-pointer">
+                                    <option value="12" selected>Hàng tháng</option>
+                                    <option value="4">Hàng quý</option>
+                                    <option value="1">Hàng năm</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kết quả & Biểu đồ cột Lãi Kép -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="p-4 rounded-xl bg-brand-50 border border-brand-100">
+                                <p class="text-xs font-semibold text-brand-800 uppercase">Tổng tài sản tương lai</p>
+                                <p id="ci-future-value" class="text-xl sm:text-2xl font-extrabold text-brand-700 mt-1">1.294.925.000 ₫</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <p class="text-xs font-medium text-slate-500">Tổng vốn bỏ ra</p>
+                                <p id="ci-total-principal" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">700.000.000 ₫</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+                                <p class="text-xs font-medium text-emerald-700">Tổng tiền lãi sinh lời</p>
+                                <p id="ci-total-interest" class="text-lg sm:text-xl font-bold text-emerald-700 mt-1">594.925.000 ₫</p>
+                            </div>
+                        </div>
+
+                        <!-- Biểu đồ cột tăng trưởng theo năm (Canvas) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-sm font-bold text-slate-800">Biểu đồ tăng trưởng tài sản theo từng năm</h3>
+                                <div class="flex items-center gap-3 text-xs font-medium text-slate-600">
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brand-700"></span>Vốn gốc</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>Lãi kép</span>
+                                </div>
+                            </div>
+                            <div class="w-full h-60 sm:h-64 relative">
+                                <canvas id="ci-chart-canvas" class="w-full h-full block"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng chi tiết Lãi Kép theo từng năm -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-slate-200">
+                            <h3 class="text-base font-bold text-slate-900">Chi tiết tăng trưởng theo từng năm</h3>
+                        </div>
+                        <div class="overflow-x-auto max-h-[380px] custom-scrollbar">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead class="bg-slate-50 sticky top-0 z-10 text-slate-600 font-semibold border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-3 px-4 text-center">Năm</th>
+                                        <th class="py-3 px-4 text-right">Tổng vốn đã góp</th>
+                                        <th class="py-3 px-4 text-right">Tổng lãi tích lũy</th>
+                                        <th class="py-3 px-4 text-right">Tổng tài sản</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ci-schedule-body" class="divide-y divide-slate-100 text-slate-700">
+                                    <!-- Render bằng JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== CỘT PHẢI: KHUNG QUẢNG CÁO 2 & AFFILIATE ==================== -->
+            <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
+                
+                <!-- KHUNG QUẢNG CÁO 2: QUẢNG CÁO VUÔNG 300x250 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col items-center">
+                    <div class="w-full max-w-[300px] min-h-[250px] bg-slate-100/80 border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-4 text-center">
+                        <!-- DÁN MÃ GOOGLE ADSENSE TẠI ĐÂY (Khung 2: Quảng cáo vuông 300x250 Medium Rectangle) -->
+                        <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Quảng cáo (AdSense 300x250)</span>
+                        <span class="text-xs text-slate-400 mt-1">Vị trí hiển thị tỷ lệ nhấp (CTR) cao nhất</span>
+                    </div>
+                </div>
+
+                <!-- KHUNG ƯU ĐÃI TÀI CHÍNH / AFFILIATE (Gắn link AccessTrade / Ngân hàng) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            Ưu Đãi Tài Chính Nổi Bật
+                        </h3>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Tài trợ</span>
+                    </div>
+
+                    <!-- Thẻ Affiliate 1 -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-brand-500 transition-colors">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-brand-100 text-brand-800 mb-1">Hoàn tiền 10%</span>
+                                <h4 class="text-sm font-bold text-slate-900">Mở Thẻ Tín Dụng Online 0đ Phí</h4>
+                                <p class="text-xs text-slate-600 mt-1">Duyệt tự động 5 phút, miễn lãi tối đa 45 ngày, tặng voucher 500K.</p>
+                            </div>
+                        </div>
+                        <!-- THAY LINK AFFILIATE ACCESSTRADE / NGÂN HÀNG VÀO THUỘC TÍNH href BÊN DƯỚI -->
+                        <a href="#affiliate-card-1" onclick="showToast('Hãy thay bằng link Affiliate (AccessTrade/Ngân hàng) của bạn trong code HTML!')" class="mt-3 block w-full text-center py-2 px-3 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition-colors">
+                            Đăng ký mở thẻ ngay →
+                        </a>
+                    </div>
+
+                    <!-- Thẻ Affiliate 2 -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-brand-500 transition-colors">
+                        <div>
+                            <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 mb-1">Lãi suất tốt</span>
+                            <h4 class="text-sm font-bold text-slate-900">Gửi Tiết Kiệm Online Kỳ Hạn Linh Hoạt</h4>
+                            <p class="text-xs text-slate-600 mt-1">Gửi từ 1 triệu đồng, nhận lãi suất ưu đãi cộng thêm 0.5%/năm.</p>
+                        </div>
+                        <!-- THAY LINK AFFILIATE VÀO THUỘC TÍNH href BÊN DƯỚI -->
+                        <a href="#affiliate-card-2" onclick="showToast('Hãy thay bằng link Affiliate gửi tiết kiệm của bạn trong code HTML!')" class="mt-3 block w-full text-center py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition-colors">
+                            Xem ưu đãi gửi tiết kiệm →
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ==================== NỘI DUNG CHUẨN SEO & FAQ (GIÚP DUYỆT ADSENSE) ==================== -->
+        <section id="faq-section" class="mt-12 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Công Thức Tính & Câu Hỏi Thường Gặp (FAQ)</h2>
+            <p class="text-sm text-slate-600 mb-6">Hiểu rõ bản chất các phương pháp tính lãi giúp bạn tiết kiệm hàng chục triệu đồng khi vay vốn hoặc tối ưu hóa lợi nhuận đầu tư.</p>
+
+            <div class="space-y-3" id="faq-accordion">
+                <!-- FAQ 1 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-bold text-slate-800 hover:bg-slate-50 transition-colors text-sm sm:text-base">
+                        <span>1. Tính lãi theo "Dư nợ giảm dần" là gì? Công thức tính thế nào?</span>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-4 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        <p><strong>Dư nợ giảm dần</strong> là phương pháp phổ biến nhất khi vay mua nhà, mua xe tại các ngân hàng Việt Nam (Vietcombank, Techcombank, BIDV, MB...). Tiền gốc được chia đều cho tổng số tháng vay, còn tiền lãi hàng tháng chỉ tính trên <strong>số tiền gốc thực tế còn lại</strong>.</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li><strong>Tiền gốc hàng tháng</strong> = Tổng số tiền vay / Số tháng vay</li>
+                            <li><strong>Tiền lãi tháng đầu</strong> = Tổng số tiền vay × (Lãi suất năm / 12)</li>
+                            <li><strong>Tiền lãi các tháng sau</strong> = Dư nợ gốc còn lại × (Lãi suất năm / 12)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-bold text-slate-800 hover:bg-slate-50 transition-colors text-sm sm:text-base">
+                        <span>2. Khác biệt giữa "Trả góp đều hàng tháng" và "Dư nợ giảm dần"?</span>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-4 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        <p>Với hình thức <strong>Trả góp đều hàng tháng (Annuity)</strong>, tổng số tiền (Gốc + Lãi) bạn đóng mỗi tháng là một con số cố định giúp dễ cân đối chi tiêu. Trong những tháng đầu, tỷ trọng tiền lãi sẽ cao hơn và tiền gốc thấp hơn; càng về cuối kỳ, tiền gốc tăng dần và tiền lãi giảm dần. Nhìn chung, với cùng một mức lãi suất, phương pháp <em>Dư nợ giảm dần (gốc chia đều)</em> sẽ giúp bạn tiết kiệm tổng tiền lãi hơn một chút so với trả góp đều.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-bold text-slate-800 hover:bg-slate-50 transition-colors text-sm sm:text-base">
+                        <span>3. Lãi suất kép (Compound Interest) hoạt động ra sao?</span>
+                        <svg class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-4 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        <p><strong>Lãi suất kép</strong> là hiện tượng tiền lãi sinh ra ở kỳ trước được nhập chung vào vốn gốc để tiếp tục sinh lời ở kỳ sau ("lãi mẹ đẻ lãi con"). Công thức cơ bản là: <code>A = P × (1 + r/n)^(n×t)</code>, trong đó <strong>P</strong> là vốn ban đầu, <strong>r</strong> là lãi suất năm, <strong>n</strong> là số kỳ ghép lãi trong năm và <strong>t</strong> là số năm đầu tư. Kỷ luật tích lũy đều đặn hàng tháng kết hợp với thời gian đủ dài sẽ tạo ra sức mạnh tăng trưởng tài sản vượt bậc.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== KHUNG QUẢNG CÁO 3: BANNER NGANG CUỐI TRANG ==================== -->
+        <div class="mt-8 w-full min-h-[90px] bg-slate-100/80 border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-2 text-center">
+            <!-- DÁN MÃ GOOGLE ADSENSE TẠI ĐÂY (Khung 3: Banner Ngang Cuối Trang Responsive) -->
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Quảng cáo (AdSense Bottom Banner Responsive)</span>
+            <span class="text-xs text-slate-400 mt-0.5">Hiển thị ngay phía trên chân trang</span>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER (CÓ POPUP CHÍNH SÁCH CHUẨN ADSENSE) ==================== -->
+    <footer class="bg-slate-900 text-slate-400 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left">
+                    <span class="text-lg font-extrabold text-white">FinCalc <span class="text-brand-500">VN</span></span>
+                    <p class="text-xs text-slate-400 mt-1">© 2026 FinCalc VN. Các kết quả tính toán mang tính chất tham khảo lập kế hoạch tài chính.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-medium">
+                    <button type="button" onclick="openModal('privacy')" class="hover:text-white transition-colors">Chính sách bảo mật</button>
+                    <span class="text-slate-700">•</span>
+                    <button type="button" onclick="openModal('terms')" class="hover:text-white transition-colors">Điều khoản sử dụng</button>
+                    <span class="text-slate-700">•</span>
+                    <button type="button" onclick="openModal('contact')" class="hover:text-white transition-colors">Liên hệ</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL POPUP (CHÍNH SÁCH / ĐIỀU KHOẢN / LIÊN HỆ) ==================== -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between">
+                <h3 id="modal-title" class="text-lg font-bold text-slate-900">Tiêu đề</h3>
+                <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 overflow-y-auto text-sm text-slate-600 space-y-3 leading-relaxed">
+                <!-- Nội dung động -->
+            </div>
+            <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition-colors">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST THÔNG BÁO (THAY THẾ ALERT) ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 max-w-sm">
+        <svg class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="toast-msg">Thông báo</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. TIỆN ÍCH ĐỊNH DẠNG SỐ & ĐỌC SỐ TIỀN BẰNG CHỮ TIẾNG VIỆT ---
+        function parseVND(str) {
+            if (!str) return 0;
+            const cleaned = String(str).replace(/[^\d]/g, '');
+            return parseInt(cleaned, 10) || 0;
+        }
+
+        function formatVND(num) {
+            return Math.round(num).toLocaleString('vi-VN');
+        }
+
+        function readThreeDigits(num, showZeroHundred) {
+            const digits = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+            let tram = Math.floor(num / 100);
+            let chuc = Math.floor((num % 100) / 10);
+            let donvi = num % 10;
+            let res = '';
+
+            if (tram > 0 || showZeroHundred) {
+                res += digits[tram] + ' trăm ';
+            }
+            if (chuc === 0 && donvi > 0 && (tram > 0 || showZeroHundred)) {
+                res += 'linh ';
+            }
+            if (chuc === 1) {
+                res += 'mười ';
+            } else if (chuc > 1) {
+                res += digits[chuc] + ' mươi ';
+            }
+
+            if (donvi > 0) {
+                if (chuc > 1 && donvi === 1) {
+                    res += 'mốt';
+                } else if (chuc >= 1 && donvi === 5) {
+                    res += 'lăm';
+                } else {
+                    res += digits[donvi];
+                }
+            }
+            return res.trim();
+        }
+
+        function readVietnameseNumber(amount) {
+            if (!amount || amount <= 0) return 'Không đồng';
+            const units = ['', 'nghìn', 'triệu', 'tỷ', 'nghìn tỷ', 'triệu tỷ'];
+            let parts = [];
+            let num = Math.floor(amount);
+            let i = 0;
+
+            while (num > 0) {
+                let chunk = num % 1000;
+                if (chunk > 0) {
+                    let showZero = num >= 1000;
+                    let text = readThreeDigits(chunk, showZero);
+                    parts.unshift(text + (units[i] ? ' ' + units[i] : ''));
+                }
+                num = Math.floor(num / 1000);
+                i++;
+            }
+            let result = parts.join(' ').replace(/\s+/g, ' ').trim();
+            return result.charAt(0).toUpperCase() + result.slice(1) + ' đồng';
+        }
+
+        // Gắn sự kiện tự động format dấu chấm khi nhập tiền
+        function setupCurrencyInput(inputId, wordsId, callback) {
+            const input = document.getElementById(inputId);
+            const wordsEl = document.getElementById(wordsId);
+            input.addEventListener('input', () => {
+                const raw = parseVND(input.value);
+                input.value = raw > 0 ? formatVND(raw) : '';
+                if (wordsEl) wordsEl.textContent = readVietnameseNumber(raw);
+                callback();
+            });
+        }
+
+        // --- 2. CHUYỂN ĐỔI TAB ---
+        let activeTab = 'loan';
+        function switchTab(tab) {
+            activeTab = tab;
+            const loanPanel = document.getElementById('tab-panel-loan');
+            const ciPanel = document.getElementById('tab-panel-compound');
+            const loanBtn = document.getElementById('tab-btn-loan');
+            const ciBtn = document.getElementById('tab-btn-compound');
+
+            if (tab === 'loan') {
+                loanPanel.classList.remove('hidden');
+                ciPanel.classList.add('hidden');
+                loanBtn.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 bg-white text-brand-700 shadow-sm';
+                ciBtn.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
+            } else {
+                loanPanel.classList.add('hidden');
+                ciPanel.classList.remove('hidden');
+                ciBtn.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 bg-white text-brand-700 shadow-sm';
+                loanBtn.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
+                // Vẽ lại biểu đồ canvas khi tab hiện ra
+                requestAnimationFrame(() => calculateCompound());
+            }
+        }
+
+        // --- 3. LOGIC TÍNH LÃI VAY NGÂN HÀNG ---
+        let lastLoanSchedule = [];
+
+        function setLoanAmount(val) {
+            const input = document.getElementById('loan-amount');
+            input.value = formatVND(val);
+            document.getElementById('loan-amount-words').textContent = readVietnameseNumber(val);
+            calculateLoan();
+        }
+
+        function calculateLoan() {
+            const P = parseVND(document.getElementById('loan-amount').value);
+            let term = parseInt(document.getElementById('loan-term').value, 10) || 1;
+            const unit = document.getElementById('loan-term-unit').value;
+            const n = unit === 'years' ? term * 12 : term;
+            const annualRate = parseFloat(document.getElementById('loan-rate').value) || 0;
+            const r = annualRate / 100 / 12;
+            const method = document.querySelector('input[name="loan-method"]:checked').value;
+
+            let schedule = [];
+            let totalInterest = 0;
+            let remaining = P;
+            let firstMonthPayment = 0;
+
+            if (P > 0 && n > 0) {
+                if (method === 'reducing') {
+                    const monthlyPrincipal = P / n;
+                    for (let i = 1; i <= n; i++) {
+                        const interest = remaining * r;
+                        const total = monthlyPrincipal + interest;
+                        schedule.push({
+                            month: i,
+                            beginBalance: remaining,
+                            principal: monthlyPrincipal,
+                            interest: interest,
+                            total: total
+                        });
+                        if (i === 1) firstMonthPayment = total;
+                        totalInterest += interest;
+                        remaining = Math.max(0, remaining - monthlyPrincipal);
+                    }
+                    document.getElementById('loan-monthly-label').textContent = 'Tiền trả tháng đầu tiên (cao nhất)';
+                } else {
+                    // Trả góp đều hàng tháng (Annuity)
+                    let pmt = 0;
+                    if (r === 0) {
+                        pmt = P / n;
+                    } else {
+                        pmt = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+                    }
+                    firstMonthPayment = pmt;
+                    for (let i = 1; i <= n; i++) {
+                        const interest = remaining * r;
+                        const principal = Math.min(remaining, pmt - interest);
+                        const total = principal + interest;
+                        schedule.push({
+                            month: i,
+                            beginBalance: remaining,
+                            principal: principal,
+                            interest: interest,
+                            total: total
+                        });
+                        totalInterest += interest;
+                        remaining = Math.max(0, remaining - principal);
+                    }
+                    document.getElementById('loan-monthly-label').textContent = 'Tiền trả cố định hàng tháng';
+                }
+            }
+
+            lastLoanSchedule = schedule;
+            const totalPayment = P + totalInterest;
+
+            // Cập nhật số liệu UI
+            document.getElementById('loan-monthly-value').textContent = formatVND(firstMonthPayment) + ' ₫';
+            document.getElementById('loan-total-interest').textContent = formatVND(totalInterest) + ' ₫';
+            document.getElementById('loan-total-payment').textContent = formatVND(totalPayment) + ' ₫';
+
+            // Cập nhật biểu đồ Donut SVG
+            const principalPct = totalPayment > 0 ? (P / totalPayment) * 100 : 100;
+            const interestPct = totalPayment > 0 ? (totalInterest / totalPayment) * 100 : 0;
+
+            document.getElementById('donut-principal').setAttribute('stroke-dasharray', `${principalPct.toFixed(2)} ${(100 - principalPct).toFixed(2)}`);
+            document.getElementById('donut-interest').setAttribute('stroke-dasharray', `${interestPct.toFixed(2)} ${(100 - interestPct).toFixed(2)}`);
+            document.getElementById('donut-interest').setAttribute('stroke-dashoffset', `-${principalPct.toFixed(2)}`);
+
+            document.getElementById('donut-interest-pct').textContent = interestPct.toFixed(1) + '%';
+            document.getElementById('legend-principal-pct').textContent = principalPct.toFixed(1) + '%';
+            document.getElementById('legend-interest-pct').textContent = interestPct.toFixed(1) + '%';
+
+            // Render bảng lịch trả nợ
+            const tbody = document.getElementById('loan-schedule-body');
+            if (schedule.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400">Vui lòng nhập số tiền vay hợp lệ</td></tr>';
+                return;
+            }
+            const rowsHtml = schedule.map(row => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="py-2.5 px-3 sm:px-4 text-center font-semibold text-slate-500">${row.month}</td>
+                    <td class="py-2.5 px-3 sm:px-4 text-right">${formatVND(row.beginBalance)}</td>
+                    <td class="py-2.5 px-3 sm:px-4 text-right text-brand-700 font-medium">${formatVND(row.principal)}</td>
+                    <td class="py-2.5 px-3 sm:px-4 text-right text-amber-600 font-medium">${formatVND(row.interest)}</td>
+                    <td class="py-2.5 px-3 sm:px-4 text-right font-bold text-slate-900">${formatVND(row.total)}</td>
+                </tr>
+            `).join('');
+            tbody.innerHTML = rowsHtml;
+        }
+
+        function toggleLoanSchedule() {
+            const wrapper = document.getElementById('loan-schedule-wrapper');
+            const btn = document.getElementById('toggle-schedule-btn');
+            if (wrapper.classList.contains('hidden')) {
+                wrapper.classList.remove('hidden');
+                btn.textContent = 'Thu gọn';
+            } else {
+                wrapper.classList.add('hidden');
+                btn.textContent = 'Mở rộng';
+            }
+        }
+
+        function exportLoanCSV() {
+            if (!lastLoanSchedule.length) {
+                showToast('Không có dữ liệu để xuất file.');
+                return;
+            }
+            // Thêm BOM \uFEFF để Excel đọc tiếng Việt không bị lỗi font
+            let csv = '\uFEFFKỳ (Tháng),Dư nợ đầu kỳ (VNĐ),Tiền gốc (VNĐ),Tiền lãi (VNĐ),Tổng phải trả (VNĐ)\n';
+            lastLoanSchedule.forEach(r => {
+                csv += `${r.month},${Math.round(r.beginBalance)},${Math.round(r.principal)},${Math.round(r.interest)},${Math.round(r.total)}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'FinCalcVN_Lich_Tra_No.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Đã tải xuống file Excel (CSV) lịch trả nợ!');
+        }
+
+        // --- 4. LOGIC TÍNH LÃI KÉP & BIỂU ĐỒ CANVAS ---
+        let lastCompoundData = [];
+
+        function calculateCompound() {
+            const initial = parseVND(document.getElementById('ci-initial').value);
+            const monthly = parseVND(document.getElementById('ci-monthly').value);
+            const years = Math.min(50, Math.max(1, parseInt(document.getElementById('ci-years').value, 10) || 1));
+            const annualRate = (parseFloat(document.getElementById('ci-rate').value) || 0) / 100;
+            const freq = parseInt(document.getElementById('ci-freq').value, 10) || 12;
+
+            let balance = initial;
+            let totalPrincipal = initial;
+            let yearlyData = [];
+
+            const monthsPerPeriod = 12 / freq;
+            const ratePerPeriod = annualRate / freq;
+
+            for (let y = 1; y <= years; y++) {
+                for (let m = 1; m <= 12; m++) {
+                    balance += monthly;
+                    totalPrincipal += monthly;
+                    if (m % monthsPerPeriod === 0) {
+                        balance += balance * ratePerPeriod;
+                    }
+                }
+                yearlyData.push({
+                    year: y,
+                    principal: totalPrincipal,
+                    interest: Math.max(0, balance - totalPrincipal),
+                    total: balance
+                });
+            }
+
+            lastCompoundData = yearlyData;
+            const final = yearlyData[yearlyData.length - 1] || { total: 0, principal: 0, interest: 0 };
+
+            document.getElementById('ci-future-value').textContent = formatVND(final.total) + ' ₫';
+            document.getElementById('ci-total-principal').textContent = formatVND(final.principal) + ' ₫';
+            document.getElementById('ci-total-interest').textContent = formatVND(final.interest) + ' ₫';
+
+            // Render bảng theo từng năm
+            const tbody = document.getElementById('ci-schedule-body');
+            tbody.innerHTML = yearlyData.map(row => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="py-2.5 px-4 text-center font-semibold text-slate-500">Năm ${row.year}</td>
+                    <td class="py-2.5 px-4 text-right font-medium text-slate-700">${formatVND(row.principal)}</td>
+                    <td class="py-2.5 px-4 text-right font-medium text-emerald-600">+${formatVND(row.interest)}</td>
+                    <td class="py-2.5 px-4 text-right font-bold text-slate-900">${formatVND(row.total)}</td>
+                </tr>
+            `).join('');
+
+            drawCompoundChart(yearlyData);
+        }
+
+        function drawCompoundChart(data) {
+            const canvas = document.getElementById('ci-chart-canvas');
+            if (!canvas || !data.length) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            const w = rect.width;
+            const h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const padLeft = 52;
+            const padRight = 12;
+            const padTop = 16;
+            const padBottom = 28;
+            const chartW = w - padLeft - padRight;
+            const chartH = h - padTop - padBottom;
+
+            const maxVal = Math.max(...data.map(d => d.total), 1);
+
+            // Vẽ đường lưới ngang và trục Y
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.fillStyle = '#64748b';
+            ctx.font = '11px Inter, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+
+            const steps = 4;
+            for (let i = 0; i <= steps; i++) {
+                const val = (maxVal / steps) * i;
+                const y = padTop + chartH - (chartH * i) / steps;
+                ctx.beginPath();
+                ctx.moveTo(padLeft, y);
+                ctx.lineTo(w - padRight, y);
+                ctx.stroke();
+
+                // Rút gọn nhãn trục Y (tr, tỷ)
+                let label = '';
+                if (val >= 1e9) label = (val / 1e9).toFixed(1) + ' tỷ';
+                else if (val >= 1e6) label = Math.round(val / 1e6) + ' tr';
+                else label = formatVND(val);
+                ctx.fillText(label, padLeft - 6, y);
+            }
+
+            // Vẽ các cột xếp chồng (Vốn gốc + Lãi kép)
+            const count = data.length;
+            const gap = Math.max(2, Math.min(10, chartW / count * 0.25));
+            const barW = Math.max(4, (chartW - gap * (count - 1)) / count);
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+
+            const labelStep = count > 20 ? 5 : (count > 10 ? 2 : 1);
+
+            data.forEach((d, idx) => {
+                const x = padLeft + idx * (barW + gap);
+                const principalH = (d.principal / maxVal) * chartH;
+                const interestH = (d.interest / maxVal) * chartH;
+
+                // Cột Vốn gốc (màu xanh ngọc đậm)
+                ctx.fillStyle = '#0f766e';
+                ctx.fillRect(x, padTop + chartH - principalH, barW, principalH);
+
+                // Cột Lãi kép (màu xanh ngọc sáng)
+                ctx.fillStyle = '#34d399';
+                ctx.fillRect(x, padTop + chartH - principalH - interestH, barW, interestH);
+
+                // Nhãn trục X (Năm)
+                if (idx === 0 || (idx + 1) % labelStep === 0 || idx === count - 1) {
+                    ctx.fillStyle = '#64748b';
+                    ctx.fillText(`N${d.year}`, x + barW / 2, padTop + chartH + 8);
+                }
+            });
+        }
+
+        // --- 5. FAQ ACCORDION, MODAL & TOAST ---
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('svg');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        const modalContents = {
+            privacy: {
+                title: 'Chính sách bảo mật (Privacy Policy)',
+                body: `
+                    <p><strong>FinCalc VN</strong> cam kết tôn trọng và bảo vệ quyền riêng tư của người dùng.</p>
+                    <p><strong>1. Dữ liệu tính toán:</strong> Toàn bộ số liệu bạn nhập vào công cụ tính lãi vay và lãi kép đều được xử lý trực tiếp trên trình duyệt của bạn. Chúng tôi <strong>không thu thập, không lưu trữ</strong> bất kỳ thông tin tài chính cá nhân nào lên máy chủ.</p>
+                    <p><strong>2. Cookie & Quảng cáo (Google AdSense):</strong> Trang web sử dụng dịch vụ quảng cáo của bên thứ ba (như Google AdSense). Google sử dụng cookie để hiển thị quảng cáo phù hợp dựa trên lịch sử truy cập của bạn. Bạn có thể tắt quảng cáo cá nhân hóa tại Cài đặt quảng cáo của Google.</p>
+                `
+            },
+            terms: {
+                title: 'Điều khoản sử dụng',
+                body: `
+                    <p>Khi sử dụng công cụ tại <strong>FinCalc VN</strong>, bạn đồng ý với các điều khoản sau:</p>
+                    <p>1. Mọi kết quả tính toán về tiền trả góp, lãi suất và tài sản tích lũy chỉ mang tính chất <strong>tham khảo</strong>, hỗ trợ lập kế hoạch tài chính cá nhân.</p>
+                    <p>2. Lãi suất thực tế, phí trả nợ trước hạn và cách tính ngày của từng ngân hàng có thể có sự chênh lệch nhỏ. Vui lòng đối chiếu trực tiếp với hợp đồng tín dụng của ngân hàng.</p>
+                `
+            },
+            contact: {
+                title: 'Liên hệ & Hợp tác',
+                body: `
+                    <p>Nếu bạn có góp ý cải thiện công cụ, báo lỗi hoặc nhu cầu hợp tác quảng cáo tài chính, vui lòng liên hệ với quản trị viên:</p>
+                    <div class="p-3.5 rounded-xl bg-slate-100 text-slate-800 font-medium">
+                        <p>Email: <span class="text-brand-700 font-bold">lienhe@fincalcvn.com</span> (Thay bằng email của bạn)</p>
+                        <p class="mt-1">Địa chỉ: TP. Hồ Chí Minh, Việt Nam</p>
+                    </div>
+                `
+            }
+        };
+
+        function openModal(type) {
+            const data = modalContents[type];
+            if (!data) return;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-body').innerHTML = data.body;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('info-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Đóng modal khi bấm ra ngoài
+        document.getElementById('info-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'info-modal') closeModal();
+        });
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        // --- 6. KHỞI TẠO SỰ KIỆN KHI TẢI TRANG ---
+        window.addEventListener('DOMContentLoaded', () => {
+            setupCurrencyInput('loan-amount', 'loan-amount-words', calculateLoan);
+            setupCurrencyInput('ci-initial', 'ci-initial-words', calculateCompound);
+            setupCurrencyInput('ci-monthly', 'ci-monthly-words', calculateCompound);
+
+            ['loan-term', 'loan-term-unit', 'loan-rate'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateLoan);
+                document.getElementById(id).addEventListener('change', calculateLoan);
+            });
+            document.querySelectorAll('input[name="loan-method"]').forEach(radio => {
+                radio.addEventListener('change', calculateLoan);
+            });
+
+            ['ci-years', 'ci-rate', 'ci-freq'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateCompound);
+                document.getElementById(id).addEventListener('change', calculateCompound);
+            });
+
+            // Tính toán mặc định ban đầu
+            calculateLoan();
+            calculateCompound();
+        });
+
+        // Vẽ lại biểu đồ khi thay đổi kích thước màn hình
+        window.addEventListener('resize', () => {
+            if (activeTab === 'compound') {
+                drawCompoundChart(lastCompoundData);
+            }
+        });
+    </script>
+</body>
+</html>
